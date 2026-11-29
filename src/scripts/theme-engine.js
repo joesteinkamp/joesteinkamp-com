@@ -3,9 +3,12 @@
 //   · geography  — the viewer's timezone/UTC offset picks the accent hue
 //                  (west → warm, east → cool), jittered per timezone name
 //   · visit count — rotates the hue by the golden angle and unlocks families
-//   · local time  — families that support it go light by day, dark by night
-// A "visit" is a browser session: navigating between pages keeps the theme,
-// coming back later generates a new one. Nothing leaves the browser.
+//   · OS setting  — families that support both modes follow the OS: dark if
+//                  the OS is dark; if the OS is light, light by day and dark
+//                  by night (local time). Re-evaluated on every page load and
+//                  whenever the OS setting changes.
+// A "visit" ends after 30 minutes without a page view: navigating between pages
+// keeps the theme, coming back later generates a new one. Nothing leaves the browser.
 // Overrides for previews/screenshots: ?theme=<family>&hue=<0-360>&mode=light|dark
 (function () {
   var FAMILIES = {
@@ -18,6 +21,18 @@
   // First visits get a fixed, curated sequence; after that it's generative.
   var SEQUENCE = ['refined', 'editorial', 'swiss'];
   var GOLDEN = 137.508;
+  var IDLE_MS = 30 * 60 * 1000; // a visit ends after this long without a page view
+  var darkMQ = null;
+  try { darkMQ = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+
+  // Mode is never stored: OS dark always wins; OS light goes dark at night.
+  function modeFor(family) {
+    var modes = FAMILIES[family].modes;
+    if (modes.length < 2) return modes[0];
+    if (darkMQ && darkMQ.matches) return 'dark';
+    var hour = new Date().getHours();
+    return hour >= 7 && hour < 19 ? 'light' : 'dark';
+  }
 
   function store(kind) {
     try { return window[kind]; } catch (e) { return null; }
@@ -49,14 +64,12 @@
       family = pool[seed % pool.length];
     }
     var hue = ((p.offset + 12) / 26) * 360 + ((hash(p.tz) % 31) - 15) + (visit - 1 + nonce) * GOLDEN;
-    var hour = new Date().getHours();
-    var modes = FAMILIES[family].modes;
-    var mode = modes.length > 1 ? (hour >= 7 && hour < 19 ? 'light' : 'dark') : modes[0];
-    return { family: family, hue: Math.round(((hue % 360) + 360) % 360), mode: mode, visit: visit, nonce: nonce, city: p.city };
+    return { family: family, hue: Math.round(((hue % 360) + 360) % 360), visit: visit, nonce: nonce, city: p.city };
   }
 
   function apply(t) {
     var root = document.documentElement;
+    if (!t.forcedMode) t.mode = modeFor(t.family);
     root.dataset.theme = t.family;
     root.dataset.mode = t.mode;
     root.style.setProperty('--hue', t.hue);
@@ -70,31 +83,48 @@
       }
     }
     current = t;
+    try { document.dispatchEvent(new CustomEvent('sitetheme', { detail: t })); } catch (e) {}
   }
 
-  var ss = store('sessionStorage'), ls = store('localStorage');
+  function save(t) {
+    var copy = {};
+    for (var k in t) if (k !== 'mode' && k !== 'forcedMode') copy[k] = t[k];
+    copy.seen = Date.now();
+    set(ls, 'jsk:theme', JSON.stringify(copy));
+  }
+
+  var ls = store('localStorage');
   var current = null;
   var q = new URLSearchParams(location.search);
   var forced = q.get('theme');
   var saved = null;
-  try { saved = JSON.parse(get(ss, 'jsk:theme') || 'null'); } catch (e) {}
+  try { saved = JSON.parse(get(ls, 'jsk:theme') || 'null'); } catch (e) {}
+  var fresh = saved && FAMILIES[saved.family] && Date.now() - (saved.seen || 0) < IDLE_MS;
 
   if (forced && FAMILIES[forced]) {
     var f = generate(1, 0, null);
     f.family = forced;
     if (q.get('hue')) f.hue = +q.get('hue') % 360;
     var m = q.get('mode');
-    f.mode = FAMILIES[forced].modes.indexOf(m) >= 0 ? m : FAMILIES[forced].modes[0];
+    if (FAMILIES[forced].modes.indexOf(m) >= 0) { f.mode = m; f.forcedMode = true; }
     apply(f);
-  } else if (saved && FAMILIES[saved.family]) {
+  } else if (fresh) {
+    save(saved); // page view keeps the visit alive
     apply(saved);
   } else {
     var visit = (parseInt(get(ls, 'jsk:visits') || '0', 10) || 0) + 1;
     set(ls, 'jsk:visits', String(visit));
     var t = generate(visit, 0, get(ls, 'jsk:last'));
     set(ls, 'jsk:last', t.family);
-    set(ss, 'jsk:theme', JSON.stringify(t));
+    save(t);
     apply(t);
+  }
+
+  // Follow OS light/dark changes live.
+  if (darkMQ) {
+    var onChange = function () { if (current) apply(current); };
+    if (darkMQ.addEventListener) darkMQ.addEventListener('change', onChange);
+    else if (darkMQ.addListener) darkMQ.addListener(onChange);
   }
 
   window.siteTheme = {
@@ -102,7 +132,7 @@
     get current() { return current; },
     shuffle: function () {
       var t = generate(current.visit, current.nonce + 1, current.family);
-      set(ss, 'jsk:theme', JSON.stringify(t));
+      save(t);
       set(ls, 'jsk:last', t.family);
       apply(t);
       return t;

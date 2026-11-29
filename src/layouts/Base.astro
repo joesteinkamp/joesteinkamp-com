@@ -128,7 +128,8 @@ const isCurrent = (href: string) =>
             ` · your ${ord(t.visit)} visit`;
           if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
         };
-        document.getElementById('theme-shuffle').addEventListener('click', () => { T.shuffle(); render(); });
+        document.getElementById('theme-shuffle').addEventListener('click', () => T.shuffle());
+        document.addEventListener('sitetheme', render); // shuffle or OS light/dark change
         stamp.hidden = false;
         render();
       })();
