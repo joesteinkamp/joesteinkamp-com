@@ -137,5 +137,17 @@
       apply(t);
       return t;
     },
+    // Switch to a chosen family, keeping this visit's hue. Lasts for the visit.
+    pick: function (family) {
+      if (!FAMILIES[family]) return current;
+      var t = {};
+      for (var k in current) if (k !== 'mode' && k !== 'forcedMode') t[k] = current[k];
+      t.family = family;
+      save(t);
+      set(ls, 'jsk:last', family);
+      apply(t);
+      return t;
+    },
+    modeFor: modeFor,
   };
 })();

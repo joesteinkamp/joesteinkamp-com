@@ -106,8 +106,9 @@ const isCurrent = (href: string) =>
           <span style="margin-top:14px;color:#55556a">© 2026 {site.name} · {site.location}</span>
         </div>
         <div class="theme-stamp" id="theme-stamp" hidden>
-          <span id="theme-desc"></span>
+          <span>This visit: <button type="button" class="theme-fam" id="theme-fam" aria-expanded="false" aria-controls="theme-picker"></button><span id="theme-desc"></span></span>
           <button type="button" id="theme-shuffle">↻ Shuffle</button>
+          <div class="theme-picker" id="theme-picker" role="group" aria-label="Choose a theme" hidden></div>
         </div>
       </footer>
     </div>
@@ -120,16 +121,44 @@ const isCurrent = (href: string) =>
         const meta = document.querySelector('meta[name="theme-color"]');
         if (!T || !T.current || !stamp) return;
         const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+        const fam = document.getElementById('theme-fam');
+        const picker = document.getElementById('theme-picker');
+        // one swatch per family; each carries that family's data-theme so it shows its real tokens
+        const swatches = Object.keys(T.families).map((id) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'theme-swatch';
+          b.dataset.pick = id;
+          const chip = document.createElement('i');
+          chip.dataset.theme = id;
+          chip.setAttribute('aria-hidden', 'true');
+          b.append(chip, T.families[id].label);
+          b.addEventListener('click', () => T.pick(id));
+          picker.append(b);
+          return b;
+        });
+        const setOpen = (open) => {
+          picker.hidden = !open;
+          fam.setAttribute('aria-expanded', String(open));
+        };
+        fam.addEventListener('click', () => setOpen(picker.hidden));
+        stamp.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !picker.hidden) { setOpen(false); fam.focus(); }
+        });
         const render = () => {
           const t = T.current;
+          fam.textContent = T.families[t.family].label;
           document.getElementById('theme-desc').textContent =
-            `This visit: ${T.families[t.family].label} · ` +
-            (t.family === 'original' ? 'the 2025 neon cut' : `tinted for ${t.city}`) +
+            ' · ' + (t.family === 'original' ? 'the 2025 neon cut' : `tinted for ${t.city}`) +
             ` · your ${ord(t.visit)} visit`;
+          swatches.forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.pick === t.family));
+            b.firstChild.dataset.mode = T.modeFor(b.dataset.pick);
+          });
           if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
         };
         document.getElementById('theme-shuffle').addEventListener('click', () => T.shuffle());
-        document.addEventListener('sitetheme', render); // shuffle or OS light/dark change
+        document.addEventListener('sitetheme', render); // shuffle, pick, or OS light/dark change
         stamp.hidden = false;
         render();
       })();
