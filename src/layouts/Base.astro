@@ -149,7 +149,7 @@ const isCurrent = (href: string) =>
           const t = T.current;
           fam.textContent = T.families[t.family].label;
           document.getElementById('theme-desc').textContent =
-            ' · ' + (t.family === 'original' ? 'the 2025 neon cut' : `tinted for ${t.city}`) +
+            ' · ' + (t.family === 'neon-fun' ? 'the 2025 neon cut' : `tinted for ${t.city}`) +
             ` · your ${ord(t.visit)} visit`;
           swatches.forEach((b) => {
             b.setAttribute('aria-pressed', String(b.dataset.pick === t.family));

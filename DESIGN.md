@@ -6,7 +6,7 @@ This document defines the design language for the site and the rules anyone (hum
 
 ## 1. Philosophy
 
-The site is a **typographic personal site that re-themes itself every visit** (§9), built for speed and clarity. Its base look — the Original family — is dark, brutalist-leaning, and neon-accented. Five governing ideas:
+The site is a **typographic personal site that re-themes itself every visit** (§9), built for speed and clarity. Its base look — the Neon Fun family — is dark, brutalist-leaning, and neon-accented. Five governing ideas:
 
 1. **Content first, chrome second.** Typography and whitespace carry the design. Decoration (glow, cursor, gradients) is subtle and never competes with reading.
 2. **One source of truth.** All design tokens live in `:root` of a single CSS file. No Tailwind, no CSS modules, no component-scoped style sprawl. If you need a value, it should already be a variable — add one rather than hardcoding.
@@ -32,7 +32,7 @@ Defined in `src/styles/global.css` `:root`. **Always reference the variable, nev
 | `--line` | `rgba(255,255,255,.10)` | Borders, dividers, hairlines |
 
 **Rules**
-- The values above are the **Original** family — the base look, and what no-JS visitors get. Every visit, the generative theme engine (§9) may swap in another family that redefines these tokens; some families are light. Components must therefore read tokens, never hardcode colors — use `color-mix(in oklab, var(--acid) N%, transparent)` instead of an `rgba()` of the accent, and `--accent-text` (not `--acid`) when the accent colors text.
+- The values above are the **Neon Fun** family — the base look, and what no-JS visitors get. Every visit, the generative theme engine (§9) may swap in another family that redefines these tokens; some families are light. Components must therefore read tokens, never hardcode colors — use `color-mix(in oklab, var(--acid) N%, transparent)` instead of an `rgba()` of the accent, and `--accent-text` (not `--acid`) when the accent colors text.
 - **One accent does the work at a time.** `--acid` is the default interactive accent (hover, focus, current-page). The other three (`--hot`, `--electric`, `--cyan`) appear almost exclusively inside gradients, not as solid UI fills.
 - Gradient emphasis (e.g. `.tag em`) uses a restrained two-stop sweep `linear-gradient(90deg, var(--acid), var(--cyan))`, anchored on the accent. Keep emphasis gradients short and in-family — don't reintroduce the old three-color rainbow.
 - Project-card gradient variants (`.proj.p1`–`.p4`) are the sanctioned palette for tiles. Pick from those four rather than authoring new ones.
@@ -147,14 +147,14 @@ The site re-themes itself on every visit. `src/scripts/theme-engine.js` is inlin
 
 | Output | Values | Derived from |
 |--------|--------|--------------|
-| `data-theme` | `refined` · `editorial` · `swiss` · `terminal` · `original` | Visit count: visits 1–3 follow a curated sequence (Refined → Editorial → Swiss); from visit 4 it's a seeded pick that never repeats the previous visit's family |
+| `data-theme` | `refined` · `editorial` · `swiss` · `terminal` · `neon-fun` | Visit count: visits 1–3 follow a curated sequence (Refined → Editorial → Swiss); from visit 4 it's a seeded pick that never repeats the previous visit's family |
 | `--hue` | `0–360` | Geography: the viewer's UTC offset maps around the color wheel (west → warm, east → cool), jittered by timezone name, then rotated by the golden angle (137.5°) per visit |
 | `data-mode` | `light` · `dark` | OS setting, for families that support both (Editorial): OS dark → always dark; OS light → light 7am–7pm, dark otherwise. Recomputed every page load and live when the OS setting changes — never stored |
 
 - **A visit ends after 30 minutes idle.** Every page view refreshes a timestamp on the saved theme (localStorage, shared across tabs); after 30 minutes without one, the next load generates a new theme — even in the same tab or a restored session. Visit count and last family live in localStorage too. Nothing is sent anywhere — geography comes from the browser's timezone, not an IP lookup.
 - The footer **theme stamp** names what this visit generated ("Editorial · tinted for Chicago · your 4th visit") and has a **Shuffle** button that rerolls in place. The family name is also the **theme switcher**: tapping it reveals a row of swatches, one per family (each chip carries that family's `data-theme`, so it previews its real `--bg`/`--acid` at the current hue). A pick keeps the visit's hue and lasts for the visit, like a shuffle. The switcher deliberately lives only in the footer — no floating or nav controls.
 - **Preview any family** with query params: `?theme=swiss`, plus optional `&hue=200` and `&mode=light|dark`. `/design` links to each.
-- Families live in `src/styles/themes.css`, scoped by `[data-theme="…"]`. They recolor through OKLCH tokens keyed off `--hue` (e.g. `--acid:oklch(.88 .17 var(--hue))`), so each family fixes lightness/chroma — and therefore contrast — while the hue roams. A shared "calm layer" (`[data-theme]:not([data-theme="original"])`) strips the Original's effects: glow, custom cursor, glass nav, pulsing dot, outline and gradient text.
+- Families live in `src/styles/themes.css`, scoped by `[data-theme="…"]`. They recolor through OKLCH tokens keyed off `--hue` (e.g. `--acid:oklch(.88 .17 var(--hue))`), so each family fixes lightness/chroma — and therefore contrast — while the hue roams. A shared "calm layer" (`[data-theme]:not([data-theme="neon-fun"])`) strips Neon Fun's effects: glow, custom cursor, glass nav, pulsing dot, outline and gradient text.
 - Families only restyle shared classes — never fork markup per theme. Extra webfonts a family needs are listed in the engine and injected only when that family is chosen.
 
 **Adding a family:** add an entry to `FAMILIES` in the engine (label, supported modes, fonts), add its `[data-theme="name"]` block to `themes.css` (tokens first, then component overrides), add it to the list on `/design`, and check it at 390px and desktop in each mode it supports — AA contrast for `--ink` and `--accent-text` on `--bg`.

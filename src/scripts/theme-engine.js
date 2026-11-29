@@ -16,7 +16,7 @@
     editorial: { label: 'Editorial', modes: ['light', 'dark'], fonts: ['Instrument+Serif:ital@0;1', 'Inter:wght@400;500;600'] },
     swiss: { label: 'Swiss', modes: ['light'], fonts: ['Inter+Tight:wght@400;500;600;700'] },
     terminal: { label: 'Terminal', modes: ['dark'], fonts: [] },
-    original: { label: 'Original', modes: ['dark'], fonts: [] },
+    'neon-fun': { label: 'Neon Fun', modes: ['dark'], fonts: [] },
   };
   // First visits get a fixed, curated sequence; after that it's generative.
   var SEQUENCE = ['refined', 'editorial', 'swiss'];
