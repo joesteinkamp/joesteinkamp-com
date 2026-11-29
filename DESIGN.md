@@ -149,9 +149,9 @@ The site re-themes itself on every visit. `src/scripts/theme-engine.js` is inlin
 |--------|--------|--------------|
 | `data-theme` | `refined` · `editorial` · `swiss` · `terminal` · `original` | Visit count: visits 1–3 follow a curated sequence (Refined → Editorial → Swiss); from visit 4 it's a seeded pick that never repeats the previous visit's family |
 | `--hue` | `0–360` | Geography: the viewer's UTC offset maps around the color wheel (west → warm, east → cool), jittered by timezone name, then rotated by the golden angle (137.5°) per visit |
-| `data-mode` | `light` · `dark` | Local time, for families that support both (Editorial is light 7am–7pm) |
+| `data-mode` | `light` · `dark` | OS setting, for families that support both (Editorial): OS dark → always dark; OS light → light 7am–7pm, dark otherwise. Recomputed every page load and live when the OS setting changes — never stored |
 
-- **A visit is a browser session.** Navigating between pages keeps the theme (sessionStorage); coming back generates a new one. Visit count and last family live in localStorage. Nothing is sent anywhere — geography comes from the browser's timezone, not an IP lookup.
+- **A visit ends after 30 minutes idle.** Every page view refreshes a timestamp on the saved theme (localStorage, shared across tabs); after 30 minutes without one, the next load generates a new theme — even in the same tab or a restored session. Visit count and last family live in localStorage too. Nothing is sent anywhere — geography comes from the browser's timezone, not an IP lookup.
 - The footer **theme stamp** names what this visit generated ("Editorial · tinted for Chicago · your 4th visit") and has a **Shuffle** button that rerolls in place.
 - **Preview any family** with query params: `?theme=swiss`, plus optional `&hue=200` and `&mode=light|dark`. `/design` links to each.
 - Families live in `src/styles/themes.css`, scoped by `[data-theme="…"]`. They recolor through OKLCH tokens keyed off `--hue` (e.g. `--acid:oklch(.88 .17 var(--hue))`), so each family fixes lightness/chroma — and therefore contrast — while the hue roams. A shared "calm layer" (`[data-theme]:not([data-theme="original"])`) strips the Original's effects: glow, custom cursor, glass nav, pulsing dot, outline and gradient text.
