@@ -1,38 +1,38 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    Generative theme families. src/scripts/theme-engine.js picks a family per
    visit and sets on <html>:
-     data-theme  refined | editorial | swiss | terminal | original
+     data-theme  refined | editorial | swiss | terminal | neon-fun
      data-mode   light | dark
      --hue       0–360, from the viewer's timezone + visit count
    Families recolor through OKLCH tokens keyed off --hue, so every visit gets a
-   fresh accent at a contrast level the family controls. "original" is the
+   fresh accent at a contrast level the family controls. "neon-fun" is the
    base look in global.css (also what no-JS visitors get) and adds nothing here.
    ───────────────────────────────────────────────────────────────────────────── */
 
 /* ── calm layer: shared by every generated family ── */
-[data-theme]:not([data-theme="original"]){--cyan:var(--accent-text)}
-[data-theme]:not([data-theme="original"]) body{cursor:auto}
-[data-theme]:not([data-theme="original"]) .cursor,
-[data-theme]:not([data-theme="original"]) .glow,
-[data-theme]:not([data-theme="original"]) .emoji,
-[data-theme]:not([data-theme="original"]) h1.display .arrow,
-[data-theme]:not([data-theme="original"]) .proj .scrim{display:none}
-[data-theme]:not([data-theme="original"]) nav{width:100%;margin:0;top:0;border-radius:0;padding:18px 24px;
+[data-theme]:not([data-theme="neon-fun"]){--cyan:var(--accent-text)}
+[data-theme]:not([data-theme="neon-fun"]) body{cursor:auto}
+[data-theme]:not([data-theme="neon-fun"]) .cursor,
+[data-theme]:not([data-theme="neon-fun"]) .glow,
+[data-theme]:not([data-theme="neon-fun"]) .emoji,
+[data-theme]:not([data-theme="neon-fun"]) h1.display .arrow,
+[data-theme]:not([data-theme="neon-fun"]) .proj .scrim{display:none}
+[data-theme]:not([data-theme="neon-fun"]) nav{width:100%;margin:0;top:0;border-radius:0;padding:18px 24px;
   background:color-mix(in oklab,var(--bg) 88%,transparent);box-shadow:none;border-bottom:1px solid var(--line)}
-[data-theme]:not([data-theme="original"]) nav::before,
-[data-theme]:not([data-theme="original"]) nav::after{display:none}
-[data-theme]:not([data-theme="original"]) nav .menu{top:68px;background:var(--bg);box-shadow:var(--float-sm)}
-[data-theme]:not([data-theme="original"]) .dot{animation:none;box-shadow:none;width:6px;height:6px}
-[data-theme]:not([data-theme="original"]) h1.display{text-transform:none}
-[data-theme]:not([data-theme="original"]) h1.display .l2{color:inherit;-webkit-text-stroke:0}
-[data-theme]:not([data-theme="original"]) .tag em{background:none;color:var(--accent-text)}
-[data-theme]:not([data-theme="original"]) .card:hover{transform:none}
-[data-theme]:not([data-theme="original"]) .proj:hover{transform:none}
-[data-theme]:not([data-theme="original"]) .proj h3{color:var(--ink);mix-blend-mode:normal}
-[data-theme]:not([data-theme="original"]) .proj .meta{color:var(--muted)}
-:where([data-theme]:not([data-theme="original"])) :is(.hhmm,#hhmm .hhmm){background:color-mix(in oklab,var(--ink) 4%,transparent)}
-[data-theme]:not([data-theme="original"]) .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-[data-theme]:not([data-theme="original"]) footer .big{text-transform:none}
+[data-theme]:not([data-theme="neon-fun"]) nav::before,
+[data-theme]:not([data-theme="neon-fun"]) nav::after{display:none}
+[data-theme]:not([data-theme="neon-fun"]) nav .menu{top:68px;background:var(--bg);box-shadow:var(--float-sm)}
+[data-theme]:not([data-theme="neon-fun"]) .dot{animation:none;box-shadow:none;width:6px;height:6px}
+[data-theme]:not([data-theme="neon-fun"]) h1.display{text-transform:none}
+[data-theme]:not([data-theme="neon-fun"]) h1.display .l2{color:inherit;-webkit-text-stroke:0}
+[data-theme]:not([data-theme="neon-fun"]) .tag em{background:none;color:var(--accent-text)}
+[data-theme]:not([data-theme="neon-fun"]) .card:hover{transform:none}
+[data-theme]:not([data-theme="neon-fun"]) .proj:hover{transform:none}
+[data-theme]:not([data-theme="neon-fun"]) .proj h3{color:var(--ink);mix-blend-mode:normal}
+[data-theme]:not([data-theme="neon-fun"]) .proj .meta{color:var(--muted)}
+:where([data-theme]:not([data-theme="neon-fun"])) :is(.hhmm,#hhmm .hhmm){background:color-mix(in oklab,var(--ink) 4%,transparent)}
+[data-theme]:not([data-theme="neon-fun"]) .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+[data-theme]:not([data-theme="neon-fun"]) footer .big{text-transform:none}
 [data-theme][data-mode="light"] .prose code,
 [data-theme][data-mode="light"] .prose pre{background:color-mix(in oklab,var(--ink) 6%,transparent)}
 
