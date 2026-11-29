@@ -150,7 +150,7 @@
 [data-theme="swiss"] .post{padding:16px 0}
 [data-theme="swiss"] footer{border-top-color:var(--ink)}
 [data-theme="swiss"] footer .big{letter-spacing:-.05em}
-[data-theme="swiss"] .theme-stamp button{border-radius:0;border-color:var(--ink)}
+[data-theme="swiss"] .theme-stamp button:not(.theme-fam){border-radius:0;border-color:var(--ink)}
 [data-theme="swiss"] .prose img,[data-theme="swiss"] .prose pre{border-radius:0}
 
 /* ── D · Terminal — all machine voice, tinted phosphor ── */
