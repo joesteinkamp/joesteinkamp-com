@@ -1,15 +1,16 @@
 // Generative theme engine — inlined into <head> by Base.astro so it runs before
-// first paint (no flash). Every visit gets a theme generated from:
-//   · geography  — the viewer's timezone/UTC offset picks the accent hue
-//                  (west → warm, east → cool), jittered per timezone name
-//   · visit count — rotates the hue by the golden angle and unlocks families
+// first paint (no flash). Every visit gets a theme driven by:
+//   · sun cycle  — local time of day smoothly shifts the accent hue across 24h
+//                  (warm coral/gold at dawn & dusk, crisp teal/blue at midday,
+//                  deep violet/indigo at night), with subtle timezone nuance
+//   · visit count — picks the theme family (curated sequence on visits 1–3)
 //   · OS setting  — every family has a light and a dark mode. Dark if
 //                  the OS is dark; if the OS is light, light by day and dark
-//                  by night (local time). Re-evaluated on every page load and
-//                  whenever the OS setting changes.
-// A "visit" ends after 30 minutes without a page view: navigating between pages
-// keeps the theme, coming back later generates a new one. Nothing leaves the browser.
-// Overrides for previews/screenshots: ?theme=<family>&hue=<0-360>&mode=light|dark
+//                  by night (local time).
+// Hue and mode are recomputed on every page load and gently refreshed while a
+// tab stays open. A "visit" (family choice) ends after 30 minutes without a
+// page view. Nothing leaves the browser.
+// Overrides for previews/screenshots: ?theme=<family>&hue=<0-360>&mode=light|dark&hour=<0-24>
 (function () {
   var FAMILIES = {
     refined: { label: 'Refined', fonts: [] },
@@ -22,14 +23,62 @@
   var SEQUENCE = ['refined', 'editorial', 'swiss'];
   var GOLDEN = 137.508;
   var IDLE_MS = 30 * 60 * 1000; // a visit ends after this long without a page view
+  var TICK_MS = 60 * 1000; // check sun-cycle hue/mode once a minute while tab is open
+  // 24h sun-cycle stops: [hour, unwrapped OKLCH hue°]
+  // midnight indigo (275°) → dawn coral/gold (20°→75°) → midday crisp blue (235°)
+  // → golden hour amber (75°) → sunset coral (30°) → twilight violet (325°) → midnight (275°)
+  var SUN = [
+    [0, 275],
+    [3, 315],
+    [5, 380],
+    [7, 435],
+    [9.5, 550],
+    [12.5, 595],
+    [15, 550],
+    [17, 435],
+    [19, 390],
+    [21, 325],
+    [24, 275],
+  ];
   var darkMQ = null;
   try { darkMQ = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+
+  var q = new URLSearchParams(location.search);
+  var forcedHour = q.has('hour') ? parseFloat(q.get('hour')) : NaN;
+
+  function currentHour() {
+    if (!isNaN(forcedHour)) return ((forcedHour % 24) + 24) % 24;
+    var now = new Date();
+    return now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+  }
+
+  function sunHue(h) {
+    for (var i = 0; i < SUN.length - 1; i++) {
+      var a = SUN[i], b = SUN[i + 1];
+      if (h >= a[0] && h <= b[0]) {
+        var f = (h - a[0]) / (b[0] - a[0]);
+        var deg = a[1] + (b[1] - a[1]) * f;
+        return ((deg % 360) + 360) % 360;
+      }
+    }
+    return 275;
+  }
+
+  function sunPhase(h) {
+    if (h >= 5 && h < 8) return 'dawn';
+    if (h >= 8 && h < 11) return 'morning';
+    if (h >= 11 && h < 15) return 'midday';
+    if (h >= 15 && h < 17) return 'afternoon';
+    if (h >= 17 && h < 20) return 'dusk';
+    if (h >= 20 && h < 22) return 'evening';
+    return 'night';
+  }
 
   // Mode is never stored: OS dark always wins; OS light goes dark at night.
   function modeFor() {
     if (darkMQ && darkMQ.matches) return 'dark';
-    var hour = new Date().getHours();
-    return hour >= 7 && hour < 19 ? 'light' : 'dark';
+    var h = currentHour();
+    return h >= 7 && h < 19 ? 'light' : 'dark';
   }
 
   function store(kind) {
@@ -46,14 +95,23 @@
   function place() {
     var tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    var offset = -new Date().getTimezoneOffset() / 60; // −12 … +14
     var city = (tz.split('/').pop() || 'Somewhere').replace(/_/g, ' ');
-    return { tz: tz, offset: offset, city: city };
+    return { tz: tz, city: city };
+  }
+
+  var loc = place();
+
+  function hueFor(t, h) {
+    var base = sunHue(typeof h === 'number' ? h : currentHour());
+    // Subtle ±8° timezone nuance + golden-angle jump when shuffled.
+    var tz = t.tz || loc.tz;
+    var jitter = tz ? ((hash(tz) % 17) - 8) : 0;
+    var deg = base + jitter + (t.nonce || 0) * GOLDEN;
+    return Math.round(((deg % 360) + 360) % 360);
   }
 
   function generate(visit, nonce, prev) {
-    var p = place();
-    var seed = hash(p.tz + '|' + visit + '|' + nonce);
+    var seed = hash(loc.tz + '|' + visit + '|' + nonce);
     var names = Object.keys(FAMILIES);
     var family;
     if (!nonce && visit <= SEQUENCE.length) family = SEQUENCE[visit - 1];
@@ -61,13 +119,15 @@
       var pool = names.filter(function (n) { return n !== prev; });
       family = pool[seed % pool.length];
     }
-    var hue = ((p.offset + 12) / 26) * 360 + ((hash(p.tz) % 31) - 15) + (visit - 1 + nonce) * GOLDEN;
-    return { family: family, hue: Math.round(((hue % 360) + 360) % 360), visit: visit, nonce: nonce, city: p.city };
+    return { family: family, visit: visit, nonce: nonce, city: loc.city, tz: loc.tz };
   }
 
   function apply(t) {
     var root = document.documentElement;
-    if (!t.forcedMode) t.mode = modeFor(t.family);
+    var h = currentHour();
+    if (!t.forcedMode) t.mode = modeFor();
+    if (!t.forcedHue) t.hue = hueFor(t, h);
+    t.phase = sunPhase(h);
     root.dataset.theme = t.family;
     root.dataset.mode = t.mode;
     root.style.setProperty('--hue', t.hue);
@@ -86,37 +146,50 @@
 
   function save(t) {
     var copy = {};
-    for (var k in t) if (k !== 'mode' && k !== 'forcedMode') copy[k] = t[k];
+    for (var k in t) {
+      if (k !== 'mode' && k !== 'forcedMode' && k !== 'hue' && k !== 'forcedHue' && k !== 'phase') {
+        copy[k] = t[k];
+      }
+    }
     copy.seen = Date.now();
     set(ls, 'jsk:theme', JSON.stringify(copy));
   }
 
   var ls = store('localStorage');
   var current = null;
-  var q = new URLSearchParams(location.search);
   var forced = q.get('theme');
+  var forcedHue = q.has('hue') ? parseFloat(q.get('hue')) : NaN;
+  var forcedMode = q.get('mode');
   var saved = null;
   try { saved = JSON.parse(get(ls, 'jsk:theme') || 'null'); } catch (e) {}
   var fresh = saved && FAMILIES[saved.family] && Date.now() - (saved.seen || 0) < IDLE_MS;
+  var initial;
 
   if (forced && FAMILIES[forced]) {
-    var f = generate(1, 0, null);
-    f.family = forced;
-    if (q.get('hue')) f.hue = +q.get('hue') % 360;
-    var m = q.get('mode');
-    if (m === 'light' || m === 'dark') { f.mode = m; f.forcedMode = true; }
-    apply(f);
+    initial = generate(1, 0, null);
+    initial.family = forced;
   } else if (fresh) {
+    saved.city = loc.city;
+    saved.tz = loc.tz;
     save(saved); // page view keeps the visit alive
-    apply(saved);
+    initial = saved;
   } else {
     var visit = (parseInt(get(ls, 'jsk:visits') || '0', 10) || 0) + 1;
     set(ls, 'jsk:visits', String(visit));
-    var t = generate(visit, 0, get(ls, 'jsk:last'));
-    set(ls, 'jsk:last', t.family);
-    save(t);
-    apply(t);
+    initial = generate(visit, 0, get(ls, 'jsk:last'));
+    set(ls, 'jsk:last', initial.family);
+    save(initial);
   }
+
+  if (!isNaN(forcedHue)) {
+    initial.hue = Math.round(((forcedHue % 360) + 360) % 360);
+    initial.forcedHue = true;
+  }
+  if (forcedMode === 'light' || forcedMode === 'dark') {
+    initial.mode = forcedMode;
+    initial.forcedMode = true;
+  }
+  apply(initial);
 
   // Follow OS light/dark changes live.
   if (darkMQ) {
@@ -125,21 +198,41 @@
     else if (darkMQ.addListener) darkMQ.addListener(onChange);
   }
 
+  // Gently refresh hue, phase, and day/night mode while a tab stays open.
+  function tick() {
+    if (!current || !isNaN(forcedHour)) return;
+    var h = currentHour();
+    var nextHue = current.forcedHue ? current.hue : hueFor(current, h);
+    var nextMode = current.forcedMode ? current.mode : modeFor();
+    var nextPhase = sunPhase(h);
+    if (nextHue !== current.hue || nextMode !== current.mode || nextPhase !== current.phase) {
+      apply(current);
+    }
+  }
+  setInterval(tick, TICK_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) tick();
+  });
+
   window.siteTheme = {
     families: FAMILIES,
     get current() { return current; },
     shuffle: function () {
-      var t = generate(current.visit, current.nonce + 1, current.family);
+      var t = generate(current.visit, (current.nonce || 0) + 1, current.family);
       save(t);
       set(ls, 'jsk:last', t.family);
       apply(t);
       return t;
     },
-    // Switch to a chosen family, keeping this visit's hue. Lasts for the visit.
+    // Switch to a chosen family, keeping this visit's hue offset. Lasts for the visit.
     pick: function (family) {
       if (!FAMILIES[family]) return current;
       var t = {};
-      for (var k in current) if (k !== 'mode' && k !== 'forcedMode') t[k] = current[k];
+      for (var k in current) {
+        if (k !== 'mode' && k !== 'forcedMode' && k !== 'hue' && k !== 'forcedHue' && k !== 'phase') {
+          t[k] = current[k];
+        }
+      }
       t.family = family;
       save(t);
       set(ls, 'jsk:last', family);
@@ -147,5 +240,6 @@
       return t;
     },
     modeFor: modeFor,
+    sunHue: sunHue,
   };
 })();
