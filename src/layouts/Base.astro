@@ -148,17 +148,19 @@ const isCurrent = (href: string) =>
         const render = () => {
           const t = T.current;
           fam.textContent = T.families[t.family].label;
+          const desc = t.family === 'neon-fun'
+            ? 'the 2025 neon cut'
+            : (t.nonce ? `shuffled · ${t.city}` : `${t.phase} in ${t.city}`);
           document.getElementById('theme-desc').textContent =
-            ' · ' + (t.family === 'neon-fun' ? 'the 2025 neon cut' : `tinted for ${t.city}`) +
-            ` · your ${ord(t.visit)} visit`;
+            ` · ${desc} · your ${ord(t.visit)} visit`;
           swatches.forEach((b) => {
             b.setAttribute('aria-pressed', String(b.dataset.pick === t.family));
-            b.firstChild.dataset.mode = T.modeFor(b.dataset.pick);
+            b.firstChild.dataset.mode = t.mode;
           });
           if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
         };
         document.getElementById('theme-shuffle').addEventListener('click', () => T.shuffle());
-        document.addEventListener('sitetheme', render); // shuffle, pick, or OS light/dark change
+        document.addEventListener('sitetheme', render); // shuffle, pick, sun tick, or OS light/dark change
         stamp.hidden = false;
         render();
       })();

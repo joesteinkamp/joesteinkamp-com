@@ -3,7 +3,7 @@
    visit and sets on <html>:
      data-theme  refined | editorial | swiss | terminal | neon-fun
      data-mode   light | dark
-     --hue       0–360, from the viewer's timezone + visit count
+     --hue       0–360, shifting through a 24h sun cycle (local time)
    Families recolor through OKLCH tokens keyed off --hue, so every visit gets a
    fresh accent at a contrast level the family controls. Every family defines
    both modes: its plain [data-theme] block is dark, [data-mode="light"] the
