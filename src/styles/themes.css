@@ -5,8 +5,10 @@
      data-mode   light | dark
      --hue       0–360, from the viewer's timezone + visit count
    Families recolor through OKLCH tokens keyed off --hue, so every visit gets a
-   fresh accent at a contrast level the family controls. "neon-fun" is the
-   base look in global.css (also what no-JS visitors get) and adds nothing here.
+   fresh accent at a contrast level the family controls. Every family defines
+   both modes: its plain [data-theme] block is dark, [data-mode="light"] the
+   light variant (Swiss is the reverse). "neon-fun" dark is the base look in
+   global.css (also what no-JS visitors get); only its light mode lives here.
    ───────────────────────────────────────────────────────────────────────────── */
 
 /* ── calm layer: shared by every generated family ── */
@@ -40,6 +42,10 @@
 [data-theme="refined"]{
   --bg:oklch(.16 .012 var(--hue)); --ink:oklch(.95 .008 var(--hue)); --muted:oklch(.7 .02 var(--hue));
   --acid:oklch(.88 .17 var(--hue)); --line:oklch(1 0 0 / .09)}
+[data-theme="refined"][data-mode="light"]{
+  --bg:oklch(.975 .006 var(--hue)); --ink:oklch(.2 .012 var(--hue)); --muted:oklch(.48 .02 var(--hue));
+  --acid:oklch(.62 .17 var(--hue)); --accent-text:oklch(.5 .16 var(--hue)); --line:oklch(0 0 0 / .1);
+  --float-sm:0 6px 20px -8px oklch(0 0 0 / .18)}
 [data-theme="refined"] nav .brand{font-family:var(--font);font-weight:700}
 [data-theme="refined"] header.hero{padding:12vh 0 4vh}
 [data-theme="refined"] .kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
@@ -61,6 +67,10 @@
 [data-theme="refined"] .proj.p2 .bgc{background:linear-gradient(160deg,oklch(.25 .035 calc(var(--hue) + 90)),oklch(.19 .015 var(--hue)))}
 [data-theme="refined"] .proj.p3 .bgc{background:linear-gradient(160deg,oklch(.22 .015 var(--hue)),oklch(.18 .01 var(--hue)))}
 [data-theme="refined"] .proj.p4 .bgc{background:linear-gradient(160deg,oklch(.25 .035 calc(var(--hue) - 90)),oklch(.19 .015 var(--hue)))}
+[data-theme="refined"][data-mode="light"] .proj.p1 .bgc{background:linear-gradient(160deg,oklch(.92 .04 var(--hue)),oklch(.96 .015 var(--hue)))}
+[data-theme="refined"][data-mode="light"] .proj.p2 .bgc{background:linear-gradient(160deg,oklch(.92 .04 calc(var(--hue) + 90)),oklch(.96 .015 var(--hue)))}
+[data-theme="refined"][data-mode="light"] .proj.p3 .bgc{background:linear-gradient(160deg,oklch(.94 .012 var(--hue)),oklch(.9 .01 var(--hue)))}
+[data-theme="refined"][data-mode="light"] .proj.p4 .bgc{background:linear-gradient(160deg,oklch(.92 .04 calc(var(--hue) - 90)),oklch(.96 .015 var(--hue)))}
 [data-theme="refined"] .proj .ov::before{content:"";display:block;width:18px;height:2px;background:var(--acid);margin-bottom:16px}
 [data-theme="refined"] .proj h3{font-size:1.4rem}
 [data-theme="refined"] .hhmm{border-radius:10px;padding:28px}
@@ -75,7 +85,7 @@
   --acid:oklch(.74 .15 var(--hue)); --line:oklch(1 0 0 / .12)}
 [data-theme="editorial"][data-mode="light"]{
   --bg:oklch(.975 .01 var(--hue)); --ink:oklch(.22 .015 var(--hue)); --muted:oklch(.48 .02 var(--hue));
-  --acid:oklch(.56 .17 var(--hue)); --line:oklch(0 0 0 / .12)}
+  --acid:oklch(.56 .17 var(--hue)); --accent-text:oklch(.49 .16 var(--hue)); --line:oklch(0 0 0 / .12)}
 [data-theme="editorial"] :is(nav .brand,h1.display,.page-head h1,.sec-head h2,.proj h3,.post .ti,.hhmm h3,footer .big,.prose h2,.prose h3){
   font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 [data-theme="editorial"] nav .brand{font-size:22px}
@@ -112,6 +122,9 @@
   --font:"Inter Tight",system-ui,sans-serif;
   --bg:oklch(.955 .008 var(--hue)); --ink:#111; --muted:oklch(.45 .012 var(--hue));
   --acid:oklch(.9 .16 var(--hue)); --accent-text:oklch(.48 .17 var(--hue)); --line:oklch(0 0 0 / .14)}
+[data-theme="swiss"][data-mode="dark"]{
+  --bg:oklch(.16 .008 var(--hue)); --ink:oklch(.96 .004 var(--hue)); --muted:oklch(.7 .012 var(--hue));
+  --accent-text:oklch(.86 .16 var(--hue)); --line:oklch(1 0 0 / .16)}
 [data-theme="swiss"] nav{border-bottom-color:var(--ink);padding:16px 24px}
 [data-theme="swiss"] nav .brand{font-family:var(--font);font-weight:600}
 [data-theme="swiss"] nav .brand b{color:inherit}
@@ -120,7 +133,7 @@
 [data-theme="swiss"] header.hero{padding:6vh 0 5vh;border-bottom:1px solid var(--ink)}
 [data-theme="swiss"] h1.display{font-size:clamp(3.4rem,17vw,10rem);line-height:.85;letter-spacing:-.055em;font-weight:600}
 [data-theme="swiss"] .tag{line-height:1.35}
-[data-theme="swiss"] .tag em{background:var(--acid);color:var(--ink);padding:0 3px}
+[data-theme="swiss"] .tag em{background:var(--acid);color:#111;padding:0 3px}
 [data-theme="swiss"] section{padding:5vh 0}
 [data-theme="swiss"] .sec-head{border-bottom-color:var(--ink);margin-bottom:0;padding-bottom:10px}
 [data-theme="swiss"] .sec-head h2{font-weight:600;letter-spacing:-.03em}
@@ -143,9 +156,13 @@
 [data-theme="swiss"] .proj.p4 .bgc{background:linear-gradient(135deg,oklch(.84 .07 calc(var(--hue) + 240)),oklch(.9 .06 calc(var(--hue) + 300)))}
 [data-theme="swiss"] .proj h3{font-size:1.35rem;font-weight:600}
 [data-theme="swiss"] :is(.hhmm,#hhmm .hhmm){background:var(--ink);color:var(--bg);border:0;border-radius:0;padding:26px}
-[data-theme="swiss"] .hhmm p{color:oklch(.75 .01 var(--hue))}
+[data-theme="swiss"] .hhmm p{color:color-mix(in oklab,var(--bg) 72%,var(--ink))}
 [data-theme="swiss"] .hhmm .btn{border-color:var(--bg)}
 [data-theme="swiss"] .hhmm .btn:hover{background:var(--acid);border-color:var(--acid);color:#111}
+[data-theme="swiss"][data-mode="dark"] .proj.p1 .bgc{background:linear-gradient(135deg,oklch(.36 .07 var(--hue)),oklch(.3 .06 calc(var(--hue) + 60)))}
+[data-theme="swiss"][data-mode="dark"] .proj.p2 .bgc{background:linear-gradient(135deg,oklch(.36 .07 calc(var(--hue) + 120)),oklch(.3 .06 calc(var(--hue) + 180)))}
+[data-theme="swiss"][data-mode="dark"] .proj.p3 .bgc{background:linear-gradient(135deg,oklch(.3 .015 var(--hue)),oklch(.26 .02 var(--hue)))}
+[data-theme="swiss"][data-mode="dark"] .proj.p4 .bgc{background:linear-gradient(135deg,oklch(.36 .07 calc(var(--hue) + 240)),oklch(.3 .06 calc(var(--hue) + 300)))}
 [data-theme="swiss"] .btn{border-radius:0;border-color:var(--ink);padding:11px 16px;font-size:12px}
 [data-theme="swiss"] .post{padding:16px 0}
 [data-theme="swiss"] footer{border-top-color:var(--ink)}
@@ -158,6 +175,9 @@
   --font:var(--mono);
   --bg:oklch(.14 .015 var(--hue)); --ink:oklch(.92 .045 var(--hue)); --muted:oklch(.68 .04 var(--hue));
   --acid:oklch(.86 .18 var(--hue)); --line:oklch(1 0 0 / .1)}
+[data-theme="terminal"][data-mode="light"]{
+  --bg:oklch(.97 .014 var(--hue)); --ink:oklch(.27 .05 var(--hue)); --muted:oklch(.5 .04 var(--hue));
+  --acid:oklch(.47 .16 var(--hue)); --line:oklch(0 0 0 / .14); --float-sm:0 6px 20px -8px oklch(0 0 0 / .18)}
 [data-theme="terminal"] body{font-size:15px}
 [data-theme="terminal"] nav .brand::before{content:"~/";color:var(--muted)}
 [data-theme="terminal"] .kicker .dot{border-radius:0;width:8px;height:14px;vertical-align:-2px}
@@ -194,3 +214,23 @@
 [data-theme="terminal"] .theme-stamp button{border-radius:0}
 [data-theme="terminal"] .prose{font-size:1rem}
 [data-theme="terminal"] .prose img{border-radius:0}
+
+/* ── E · Neon Fun, light — the base look (global.css) on paper: neon stays for
+   fills, text accents shift to electric/hot so they read on a light ground ── */
+[data-theme="neon-fun"][data-mode="light"]{
+  --bg:#f6f6f1; --ink:#0a0a0f; --muted:#5c5c6e;
+  --accent-text:#4a4aee; --cyan:#0089a3; --line:rgba(0,0,0,.12);
+  --glass-fill:rgba(255,255,255,.6); --float-sm:0 6px 20px -8px rgba(0,0,0,.2)}
+[data-theme="neon-fun"][data-mode="light"] .glow{
+  background:
+    radial-gradient(60vw 50vw at 82% -8%, rgba(212,255,0,.22), transparent 60%),
+    radial-gradient(55vw 60vw at 12% 8%, rgba(91,91,255,.12), transparent 58%),
+    radial-gradient(80vw 60vw at 60% 115%, rgba(0,229,255,.10), transparent 60%)}
+[data-theme="neon-fun"][data-mode="light"] nav::before{
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.06) 26%,transparent 50%,rgba(0,0,0,.04) 74%,rgba(255,255,255,.6))}
+[data-theme="neon-fun"][data-mode="light"] nav .menu{background:rgba(250,250,246,.97);box-shadow:var(--float-sm)}
+[data-theme="neon-fun"][data-mode="light"] .dot{box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 12px var(--acid)}
+[data-theme="neon-fun"][data-mode="light"] h1.display .arrow{color:var(--hot)}
+[data-theme="neon-fun"][data-mode="light"] .tag em{background-image:linear-gradient(90deg,var(--electric),var(--hot))}
+[data-theme="neon-fun"][data-mode="light"] .card{background:rgba(255,255,255,.55)}
+[data-theme="neon-fun"][data-mode="light"] :is(.hhmm,.hhmm.feature,#hhmm .hhmm){background-color:rgba(255,255,255,.55)}

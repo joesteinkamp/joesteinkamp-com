@@ -3,7 +3,7 @@
 //   · geography  — the viewer's timezone/UTC offset picks the accent hue
 //                  (west → warm, east → cool), jittered per timezone name
 //   · visit count — rotates the hue by the golden angle and unlocks families
-//   · OS setting  — families that support both modes follow the OS: dark if
+//   · OS setting  — every family has a light and a dark mode. Dark if
 //                  the OS is dark; if the OS is light, light by day and dark
 //                  by night (local time). Re-evaluated on every page load and
 //                  whenever the OS setting changes.
@@ -12,11 +12,11 @@
 // Overrides for previews/screenshots: ?theme=<family>&hue=<0-360>&mode=light|dark
 (function () {
   var FAMILIES = {
-    refined: { label: 'Refined', modes: ['dark'], fonts: [] },
-    editorial: { label: 'Editorial', modes: ['light', 'dark'], fonts: ['Instrument+Serif:ital@0;1', 'Inter:wght@400;500;600'] },
-    swiss: { label: 'Swiss', modes: ['light'], fonts: ['Inter+Tight:wght@400;500;600;700'] },
-    terminal: { label: 'Terminal', modes: ['dark'], fonts: [] },
-    'neon-fun': { label: 'Neon Fun', modes: ['dark'], fonts: [] },
+    refined: { label: 'Refined', fonts: [] },
+    editorial: { label: 'Editorial', fonts: ['Instrument+Serif:ital@0;1', 'Inter:wght@400;500;600'] },
+    swiss: { label: 'Swiss', fonts: ['Inter+Tight:wght@400;500;600;700'] },
+    terminal: { label: 'Terminal', fonts: [] },
+    'neon-fun': { label: 'Neon Fun', fonts: [] },
   };
   // First visits get a fixed, curated sequence; after that it's generative.
   var SEQUENCE = ['refined', 'editorial', 'swiss'];
@@ -26,9 +26,7 @@
   try { darkMQ = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
 
   // Mode is never stored: OS dark always wins; OS light goes dark at night.
-  function modeFor(family) {
-    var modes = FAMILIES[family].modes;
-    if (modes.length < 2) return modes[0];
+  function modeFor() {
     if (darkMQ && darkMQ.matches) return 'dark';
     var hour = new Date().getHours();
     return hour >= 7 && hour < 19 ? 'light' : 'dark';
@@ -106,7 +104,7 @@
     f.family = forced;
     if (q.get('hue')) f.hue = +q.get('hue') % 360;
     var m = q.get('mode');
-    if (FAMILIES[forced].modes.indexOf(m) >= 0) { f.mode = m; f.forcedMode = true; }
+    if (m === 'light' || m === 'dark') { f.mode = m; f.forcedMode = true; }
     apply(f);
   } else if (fresh) {
     save(saved); // page view keeps the visit alive
