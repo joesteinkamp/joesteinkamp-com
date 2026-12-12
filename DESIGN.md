@@ -121,7 +121,7 @@ Motion is **ambient and restrained** — it signals interactivity, it doesn't pe
 
 ## 7. Components
 
-Catalog lives in `global.css` and renders on `/design`. Key building blocks: `nav`, `header.hero`, `.kicker`, `.tag`, `.sec-head`, `.now`/`.card`/`.feed`, `.work`/`.proj`, `.posts`/`.post`, `.hhmm`, `.btn`, `.pillz`/`.pill`, `footer`, `.page-head`/`.ey`/`.back`, `.prose`, `.resume`.
+Catalog lives in `global.css` and renders on `/design`. Key building blocks: `nav`, `header.hero`, `.kicker`, `.tag`, `.sec-head`, `.now`/`.card`/`.feed`, `.work`/`.proj`, `.cases`/`.case` (image above text — never overlay titles on screenshots), `.facts`, `.stats`/`.stat`, `.next-proj`, `.posts`/`.post`, `.hhmm`, `.btn`, `.pillz`/`.pill`, `footer`, `.page-head`/`.ey`/`.back`, `.prose`, `.resume`.
 
 **Rules**
 - **Reuse before you create.** Check `/design` and `global.css` first. Most new UI is a recomposition of existing classes.

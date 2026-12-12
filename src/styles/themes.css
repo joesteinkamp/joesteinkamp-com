@@ -234,3 +234,19 @@
 [data-theme="neon-fun"][data-mode="light"] .tag em{background-image:linear-gradient(90deg,var(--electric),var(--hot))}
 [data-theme="neon-fun"][data-mode="light"] .card{background:rgba(255,255,255,.55)}
 [data-theme="neon-fun"][data-mode="light"] :is(.hhmm,.hhmm.feature,#hhmm .hhmm){background-color:rgba(255,255,255,.55)}
+
+/* ── case studies / project pages across families ── */
+[data-theme]:not([data-theme="neon-fun"]) .case:hover{transform:none}
+[data-theme="refined"] :is(.case,.case-media.hero){border-radius:10px}
+[data-theme="refined"] .case h3{font-size:1.4rem}
+[data-theme="editorial"] :is(.case h3,.next-proj .ti,.stat b,.case-stat b){font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+[data-theme="editorial"] :is(.case-ey,.case-stat span,.facts dt,.facts-h,.next-proj .lab,.post .st){font-family:var(--font);letter-spacing:0;text-transform:none}
+[data-theme="editorial"] :is(.case,.case-media.hero){border-radius:4px}
+[data-theme="swiss"] :is(.case,.case-media.hero){border-radius:0;border-color:var(--ink)}
+[data-theme="swiss"] .case:hover{outline:2px solid var(--ink);border-color:var(--ink)}
+[data-theme="swiss"] .stat{border-top-color:var(--ink)}
+[data-theme="terminal"] :is(.case,.case-media.hero){border-radius:0;border-style:dashed}
+[data-theme="terminal"] .case:hover{border-color:var(--acid)}
+[data-theme="terminal"] :is(.case h3,.next-proj .ti){font-weight:500}
+[data-theme="terminal"] .case-media img{filter:grayscale(1) contrast(1.05)}
+[data-theme="terminal"] .stat{border-top-style:dashed}

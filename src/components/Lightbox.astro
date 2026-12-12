@@ -7,6 +7,7 @@
 //   - Bare images            ![](img)            → lightbox
 //   - Self-linked images     [![alt](img)](img)  → lightbox
 //   - Images linking out     [![alt](img)](url)  → left alone (intentional link)
+// Also wires any [data-lightbox] container (e.g. a case-study hero image).
 // Each .prose container is its own gallery, so arrow keys page through the
 // images within a single post/project.
 ---
@@ -84,7 +85,7 @@
     container.addEventListener('lgAfterClose', () => document.body.classList.remove('lg-open'));
   }
 
-  document.querySelectorAll<HTMLElement>('.prose').forEach(setup);
+  document.querySelectorAll<HTMLElement>('.prose, [data-lightbox]').forEach(setup);
 </script>
 
 <style is:global>

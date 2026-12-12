@@ -1,13 +1,23 @@
 ---
 title: "Walgreens App Redesign"
+kind: case
+company: Walgreens
+role: Senior UX Designer
 year: 2015
-role: "Walgreens · Senior UX Designer"
-summary: "The biggest navigation change since the existence of the app. The navigation was completely restructured around a new design pattern."
-stack: [iOS, Android, Mobile]
-featured: false
+summary: "The biggest navigation change in the app's history: the home screen and navigation rebuilt around a new, personalized pattern."
+stack: [iOS, Android]
 accent: p2
-cardImage: "/images/2015/08/WAG-iTunes-Home-Old.jpeg"
-order: 5
+cardImage: "/images/2015/08/WAG-iTunes-Home.jpeg"
+cardFit: contain
+outcomes:
+  - value: "2×"
+    label: "Photo product sales, mostly iOS, after fixing product-selection usability"
+  - value: "40%"
+    label: "Conversion on home screen widgets"
+  - value: "+2 pts"
+    label: "CSAT, to an all-time high. Android rating rose from 4.1 to 4.2"
+  - label: "Laid the groundwork for personalized, predictive experiences"
+order: 2
 ---
 
 In addition to the restructured navigation, more future-forward components were included — a personalized messaging system, promotions, and dynamically added server-side features. Due to the extent of the changes, many explorations were done with multiple rounds of user research. This project was created and led by the Customer Experience team. As the lead user experience architect, I was responsible for the majority of the exploration and specification work. I collaborated with visual designers, development, and product management to define requirements, prepare patterns for future use in code, and begin the conversation about upgrading our web services to support a future personalized messaging engine.
@@ -49,12 +59,6 @@ The CX Director and I had to present to many key stakeholders the new design due
 
 [![Photo products before the redesign](/images/2015/08/WAG-iTunes-Photo-Old.jpeg)](/images/2015/08/WAG-iTunes-Photo-Old.jpeg) [![Photo products after the redesign](/images/2015/08/WAG-iTunes-Photo.jpeg)](/images/2015/08/WAG-iTunes-Photo.jpeg)
 
-## Outcomes
-
-- App Store rating increased (Android 4.1 to 4.2) and raised CSat scores to all-time highs (+2pts).
-- 2x sales increase of photo products, especially iOS. Due to fixing usability issues on the product selection screen plus adding space for a promotional spot.
-- Future positioning for personalization and predictive experience.
-- 40% conversion on home screen widgets, even with widgets being over-displayed.
 
 ## Press
 

@@ -1,33 +1,60 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { projectsOf, headline } from '../../lib/projects';
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const cases = await projectsOf('case');
+const lab = await projectsOf('lab');
 ---
 
-<Base title="Work">
+<Base title="Work" description="Side projects and open-source tools, plus case studies from Walgreens and Shiftgig.">
   <div class="wrap">
     <div class="page-head">
       <div class="ey">002 / Work</div>
       <h1>Work</h1>
+      <p class="tag work-lead">Things I've built myself, and case studies from leading product design.</p>
     </div>
-    <section style="padding-top:4vh">
-      <div class="work">
-        {projects.map((p) => (
-          <a class={`proj ${p.data.accent} ${p.data.cardImage ? 'has-img' : ''}`} href={`/work/${p.id}`}>
-            <div class="bgc"></div>
-            {p.data.cardImage && (
-              <img class="art" src={p.data.cardImage} alt="" loading="lazy" decoding="async" />
-            )}
-            <div class="scrim"></div>
-            <div class="ov">
-              <h3>{p.data.title}</h3>
-              <div class="meta">{[p.data.role, p.data.year].filter(Boolean).join(' · ')}</div>
-            </div>
+
+    <section id="lab" style="padding-top:4vh">
+      <div class="sec-head"><h2>Lab</h2><span class="idx">Side projects · open source</span></div>
+      <div class="posts lab-list">
+        {lab.map((p) => (
+          <a class="post" href={`/work/${p.id}`}>
+            <span class="d">{p.data.year}</span>
+            <span class="ti">
+              {p.data.title}
+              {p.data.summary && <span class="sum">{p.data.summary}</span>}
+              {p.data.stack.length > 0 && <span class="st">{p.data.stack.join(' · ')}</span>}
+            </span>
+            <span class="ar">→</span>
           </a>
         ))}
+      </div>
+    </section>
+
+
+    <section id="cases">
+      <div class="sec-head"><h2>Case Studies</h2><span class="idx">{cases.length} projects</span></div>
+      <div class="cases">
+        {cases.map((p) => {
+          const h = headline(p);
+          return (
+            <a class="case" href={`/work/${p.id}`}>
+              {p.data.cardImage && (
+                <div class={`case-media ${p.data.cardFit}`}>
+                  <img src={p.data.cardImage} alt="" loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="case-body">
+                <div class="case-ey">{[p.data.company, p.data.year].filter(Boolean).join(' · ')}</div>
+                <h3>{p.data.title}</h3>
+                {p.data.summary && <p class="case-sum">{p.data.summary}</p>}
+                {h && (
+                  <div class="case-stat"><b>{h.value}</b><span>{h.label}</span></div>
+                )}
+              </div>
+            </a>
+          );
+        })}
       </div>
     </section>
   </div>

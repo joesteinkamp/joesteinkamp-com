@@ -15,7 +15,7 @@ fails the build (via schema validation) instead of shipping broken:
 | Content              | Location                       | Notes |
 |----------------------|--------------------------------|-------|
 | Writing / essays     | `src/content/writing/*.md`     | Schema in `src/content/config.ts` |
-| Projects / case studies | `src/content/projects/*.md` | `featured: true` surfaces it on the homepage |
+| Projects / case studies | `src/content/projects/*.md` | `kind: case` or `lab`; `featured: true` surfaces it on the homepage |
 | HHMM editions        | `src/content/hhmm/*.md`        | One file per year |
 | "Now" block          | `src/data/now.json`            | The homepage "Currently" + pills |
 | Resume               | `src/data/resume.ts`           | Renders `/resume` |
@@ -39,15 +39,23 @@ external: https://...     # optional; if set, the entry links out
 **Projects** (`src/content/projects/<slug>.md`)
 ```yaml
 title: string            # required
+kind: case|lab           # default lab. case = client case study (image card +
+                         # outcomes, top of /work); lab = side project list
 year: number|string
-role: string
+company: string          # case studies: client/employer
+role: string             # case: job title; lab: project type
 summary: string
 stack: [string]
 repo: https://...
 link: https://...
 featured: true|false     # show on homepage
-accent: p1|p2|p3|p4      # card gradient
-order: number            # sort order (lower = first)
+accent: p1|p2|p3|p4      # card gradient (homepage tiles)
+cardImage: /images/...   # case studies: card + page hero image
+cardFit: cover|contain   # default cover (cropped to top); contain for phone screens
+outcomes:                # case studies: shown up top; first one with a value
+  - value: "3×"          #   headlines the /work card. Omit value for a
+    label: string        #   plain bullet instead of a stat.
+order: number            # sort order within its kind (lower = first)
 ```
 
 **HHMM** (`src/content/hhmm/<year>.md`)

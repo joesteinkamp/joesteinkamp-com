@@ -1,13 +1,28 @@
 ---
 title: "Pill Reminder"
+kind: case
+company: Walgreens
+role: Senior UX Designer
 year: 2016
-role: "Walgreens · Senior UX Designer"
-summary: "A complete redesign and rebuild Walgreens popular medication reminder feature."
-stack: [iOS, Android, Health]
-featured: false
+summary: "A complete redesign and rebuild of the Walgreens medication reminder, aimed at simpler setup and better tracking of doses taken."
+stack: [iOS, Android, Apple Watch]
 accent: p1
 cardImage: "/images/2016/12/Pill-Reminder-Landing.png"
-order: 6
+cardFit: contain
+outcomes:
+  - value: "3×"
+    label: "Daily active users over an 18-month study"
+  - value: "+10–15%"
+    label: "Medication adherence, the biggest gain from any single Walgreens initiative"
+  - value: "+815%"
+    label: "Android reminders added in a single day vs. the previous high"
+  - value: "+200%"
+    label: "Apple Watch daily usage"
+  - value: "+50%"
+    label: "iOS daily users"
+  - value: "2×"
+    label: "Average reminders added per day"
+order: 1
 ---
 
 ## Introduction
@@ -22,16 +37,7 @@ By mid-2016, the product team had many reasons to update the feature. First and 
 
 The solution was a substantial redesign focused on creating a super intuitive reminder setup process and management experience focused on marking medications as taken. These two changes would encourage more adoption and better tracking to increase the value of using the feature versus any reminders tool.
 
-[![Pill Reminder landing screen after the redesign](/images/2016/12/Pill-Reminder-Landing.png)](/images/2016/12/Pill-Reminder-Landing.png)
 
-## Outcomes
-
-1. iOS numbers of daily users up 50%
-2. Apple Watch daily usage up 200%
-3. Android single-day total for reminders added up 815% compared to previous single-day high
-4. Average daily reminder add doubled
-5. 3x growth: daily active users (18-month study)
-6. Adherence went up 10–15% — the biggest gain from a single Walgreens initiative (18-month study)
 
 ## Process
 
