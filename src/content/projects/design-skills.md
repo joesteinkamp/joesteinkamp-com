@@ -14,4 +14,3 @@ An open-source set of agent skills aimed at how designers actually work — rese
 synthesis, critique, spec, and handoff — rather than generic "make me a UI"
 prompts. Part of a broader interest in how design leaders should build with AI.
 
-*(Expand with the skill catalog and usage.)*

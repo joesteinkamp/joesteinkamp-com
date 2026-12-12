@@ -1,13 +1,18 @@
 ---
 title: "Staffer's Daily Schedule"
+kind: case
+company: Shiftgig
+role: Director, Design
 year: 2018
-role: "Shiftgig · Director, Design"
-summary: "A homepage to support staffing operations’ day-to-day activities."
-stack: [Web, Product Design]
-featured: false
+summary: "A homepage for staffing operations that answers one question: what do I need to do to make today successful?"
+stack: [Web]
 accent: p4
 cardImage: "/images/2019/06/Today-v2-hover-state-1.png"
-order: 7
+outcomes:
+  - label: "Fastest adoption of any redesigned operations software"
+  - label: "Increased customer satisfaction"
+  - label: "Started a customer review process that made product progress visible"
+order: 4
 ---
 
 ## Introduction
@@ -18,13 +23,7 @@ Staffing operation users need to handle many different tasks throughout their da
 
 A new homepage focused on answering the question *“What do I need to do to make today successful?”*. The goal of the solution was to provide visibility to what issues needed attention while giving quick access to small actions or easy navigation to the appropriate features.
 
-![Daily schedule homepage](/images/2019/06/Today-v2-hover-state-1.png)
 
-## Outcome
-
-- Increased customer satisfaction
-- Created a customer review process for visibility of product development progress
-- Fastest adoption of redesigned operations software
 
 ## Highlights
 

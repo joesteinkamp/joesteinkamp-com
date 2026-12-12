@@ -164,6 +164,53 @@ section{padding:9vh 0}
 .proj.has-img h3{color:#fff;mix-blend-mode:normal}
 .proj.has-img .meta{color:rgba(255,255,255,.78)}
 
+/* case studies (/work) — image sits ABOVE the text, never under it, so titles
+   read in every theme family without a scrim */
+.work-lead{margin-top:18px;max-width:720px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:transform .3s,border-color .3s}
+.case:hover{transform:translateY(-4px);border-color:color-mix(in oklab,var(--acid) 50%,transparent)}
+.case-media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);
+  background:color-mix(in oklab,var(--ink) 5%,var(--bg))}
+.case-media img,.case-media .lb-item{display:block;width:100%;height:100%}
+.case-media img{object-fit:cover;object-position:top center;transition:transform .5s}
+.case-media.contain img{object-fit:contain;padding:22px}
+.case:hover .case-media img{transform:scale(1.03)}
+.case-body{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case-ey{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.case h3{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.case:hover h3{color:var(--accent-text)}
+.case-sum{color:var(--muted);line-height:1.5}
+.case-stat{display:flex;align-items:baseline;gap:14px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.case-stat b{font-size:1.9rem;font-weight:700;letter-spacing:-.03em;color:var(--accent-text);white-space:nowrap}
+.case-stat span{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.45}
+/* lab list = .posts/.post with a summary + stack line under the title */
+.lab-list .ti{display:flex;flex-direction:column;gap:6px}
+.post .sum{font-size:1rem;font-weight:400;color:var(--muted);line-height:1.45}
+.post .st{font-family:var(--mono);font-size:12px;color:var(--muted)}
+#lab .post:hover .sum{color:var(--ink)}
+
+/* project page: facts strip, hero, outcomes, next link */
+.facts{display:flex;flex-wrap:wrap;gap:14px 44px;padding:22px 0;margin-top:4vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts dt,.facts-h,.next-proj .lab{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.facts dd{margin-top:6px;font-weight:500}
+.proj-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.case-media.hero{aspect-ratio:16/9;margin-top:5vh;border:1px solid var(--line);border-radius:18px}
+.case-media.hero.contain img{padding:4%}
+.outcomes{padding:7vh 0 2vh}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.stat{border-top:2px solid var(--acid);padding-top:14px}
+.stat b{display:block;font-size:clamp(2rem,4.5vw,2.8rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat span{display:block;margin-top:10px;color:var(--muted);line-height:1.45}
+.notes{margin-top:22px;padding-left:1.2em;max-width:720px;line-height:1.6}
+.notes li+li{margin-top:.4em}
+.stats+.notes{color:var(--muted)}
+.next-proj{display:flex;flex-direction:column;gap:8px;margin-top:9vh;padding:30px 0;border-top:1px solid var(--line)}
+.next-proj .ti{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;letter-spacing:-.02em;transition:color .2s}
+.next-proj .sum{color:var(--muted);max-width:720px}
+.next-proj:hover .ti{color:var(--accent-text)}
+
 /* posts list */
 .posts{display:flex;flex-direction:column}
 .post{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:20px;align-items:baseline;
@@ -255,7 +302,8 @@ footer a:hover{color:var(--accent-text)}
 
 /* collapse multi-column grids to one column on tablet portrait (incl. iPad ~768px) and below */
 @media(max-width:900px){
-  .now,.work{grid-template-columns:1fr}
+  .now,.work,.cases{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .post{grid-template-columns:70px 1fr;gap:12px}
   .post .ar{display:none}
   .resume .role{grid-template-columns:1fr}

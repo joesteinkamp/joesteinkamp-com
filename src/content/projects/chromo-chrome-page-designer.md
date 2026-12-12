@@ -15,4 +15,3 @@ restyle elements on any page as if it were a design tool, then pull the changes
 back out. A design-engineering experiment in collapsing the gap between "inspect"
 and "design."
 
-*(Expand with screenshots and the backstory.)*

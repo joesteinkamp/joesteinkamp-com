@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { getCollection, render } from 'astro:content';
+import { projectsOf } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -11,25 +12,86 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const isCase = d.kind === 'case';
+
+// Next project of the same kind, wrapping around.
+const siblings = await projectsOf(d.kind);
+const next = siblings.length > 1
+  ? siblings[(siblings.findIndex((p) => p.id === project.id) + 1) % siblings.length]
+  : undefined;
+
+const facts = isCase
+  ? [
+      ['Company', d.company],
+      ['Role', d.role],
+      ['Year', d.year],
+      ['Platform', d.stack.join(' · ')],
+    ]
+  : [
+      ['Year', d.year],
+      ['Type', d.role],
+      ['Stack', d.stack.join(' · ')],
+    ];
+const shownFacts = facts.filter(([, v]) => v !== undefined && v !== '');
+const stats = d.outcomes.filter((o) => o.value);
+const notes = d.outcomes.filter((o) => !o.value);
 ---
 
 <Base title={d.title} description={d.summary} image={d.cardImage} ogType="article">
   <div class="wrap">
     <div class="page-head">
-      <a class="back" href="/work">← Work</a>
-      <h1 style="margin-top:18px">{d.title}</h1>
-      <div class="ey" style="margin-top:16px">
-        {[d.role, d.year, ...d.stack].filter(Boolean).join(' · ')}
-      </div>
+      <a class="back" href={isCase ? '/work#cases' : '/work#lab'}>← Work</a>
+      <div class="ey" style="margin-top:18px">{isCase ? `Case Study · ${d.company ?? ''}` : 'Lab'}</div>
+      <h1>{d.title}</h1>
+      {d.summary && <p class="tag work-lead">{d.summary}</p>}
     </div>
-    <section style="padding-top:2vh">
-      {d.summary && <p class="tag" style="margin-bottom:3vh">{d.summary}</p>}
-      <article class="prose"><Content /></article>
-      <div style="margin-top:3vh;display:flex;gap:12px;flex-wrap:wrap">
+
+    <dl class="facts">
+      {shownFacts.map(([k, v]) => (
+        <div><dt>{k}</dt><dd>{v}</dd></div>
+      ))}
+    </dl>
+
+    {(d.repo || d.link) && (
+      <div class="proj-links">
+        {d.repo && <a class="btn" href={d.repo}>View on GitHub ↗</a>}
         {d.link && <a class="btn" href={d.link}>Visit ↗</a>}
-        {d.repo && <a class="btn" href={d.repo}>Repo ↗</a>}
       </div>
+    )}
+
+    {isCase && d.cardImage && (
+      <div class={`case-media hero ${d.cardFit}`} data-lightbox>
+        <img src={d.cardImage} alt={`${d.title}: final design`} decoding="async" />
+      </div>
+    )}
+
+    {d.outcomes.length > 0 && (
+      <section class="outcomes" aria-labelledby="outcomes-h">
+        <h2 id="outcomes-h" class="facts-h">Outcomes</h2>
+        {stats.length > 0 && (
+          <div class="stats">
+            {stats.map((o) => (
+              <div class="stat"><b>{o.value}</b><span>{o.label}</span></div>
+            ))}
+          </div>
+        )}
+        {notes.length > 0 && (
+          <ul class="notes">{notes.map((o) => <li>{o.label}</li>)}</ul>
+        )}
+      </section>
+    )}
+
+    <section style="padding-top:2vh">
+      <article class="prose"><Content /></article>
     </section>
+
+    {next && (
+      <a class="next-proj" href={`/work/${next.id}`}>
+        <span class="lab">Next {isCase ? 'case study' : 'in the lab'} →</span>
+        <span class="ti">{next.data.title}</span>
+        {next.data.summary && <span class="sum">{next.data.summary}</span>}
+      </a>
+    )}
   </div>
   <Lightbox />
 </Base>

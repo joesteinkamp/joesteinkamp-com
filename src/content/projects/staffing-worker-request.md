@@ -1,13 +1,19 @@
 ---
 title: "Staffing Worker Request"
+kind: case
+company: Shiftgig
+role: Director, Design
 year: 2019
-role: "Shiftgig · Director, Design"
-summary: "A holistic redesign of the scheduling workers, the centerpiece of Shiftgig, focused on improving the speed of entry and increasing the quality of content."
-stack: [Product Design]
-featured: false
+summary: "A holistic redesign of how clients and staffing ops request workers, the core of Shiftgig, built for fast entry and better shift details."
+stack: [Web, Mobile Web]
 accent: p3
 cardImage: "/images/2019/06/Minimum-Viable-Onsite-Shift-Desktop.png"
-order: 8
+outcomes:
+  - value: "5 → 1"
+    label: "Separate request flows consolidated into a single form"
+  - label: "First fully responsive operations experience, for requests made on the go"
+  - label: "First project prioritized out of the design vision process, which became the blueprint for it"
+order: 3
 ---
 
 ## Introduction
@@ -25,7 +31,6 @@ Shiftgig’s platform does a lot orchestrating a great work experience but the c
 
 The solution was focused on greatly simplify content entry at the time of request by leveraging a sophisticated template system. A request consists of multiple template pieces that when put together created a comprehensive work details for the worker to see. The solution was foundational work that simplified the core of the experience with expectations to expand the functionality and better connect the user to the worker who will be seeing the work.
 
-![Final shift request form on desktop](/images/2019/06/Minimum-Viable-Onsite-Shift-Desktop.png)
 
 ## Highlights
 
