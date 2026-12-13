@@ -5,9 +5,9 @@ role: Side Project
 summary: An iPadOS app for sketching UI wireframes with Apple Pencil and converting them into working shadcn/ui sites via Gemini.
 stack: [Swift, iPadOS, Gemini]
 repo: https://github.com/joesteinkamp/ipad-sketch-to-web
-featured: true
+featured: false
 accent: p2
-order: 2
+order: 5
 ---
 
 Draw a wireframe by hand on an iPad, and get a real, component-based web page
