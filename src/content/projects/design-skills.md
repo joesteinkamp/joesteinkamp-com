@@ -5,9 +5,9 @@ role: Open Source
 summary: A library of AI "skills" for product designers — covering the work from research through handoff.
 stack: [AI, Design Systems]
 repo: https://github.com/joesteinkamp/design-skills
-featured: true
+featured: false
 accent: p4
-order: 3
+order: 6
 ---
 
 An open-source set of agent skills aimed at how designers actually work — research,

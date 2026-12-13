@@ -5,9 +5,9 @@ role: Design Engineering
 summary: A statically-generated, agent-maintained personal site on GitHub Pages. Content is Git; agents open PRs; merges deploy.
 stack: [Astro, GitHub Pages, GitHub Actions]
 repo: https://github.com/joesteinkamp/joesteinkamp-com
-featured: true
+featured: false
 accent: p3
-order: 4
+order: 7
 ---
 
 The site you're looking at. Built as a portfolio piece in itself: bold and
